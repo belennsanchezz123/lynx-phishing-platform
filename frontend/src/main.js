@@ -1,0 +1,120 @@
+import './styles/main.css';
+import { getScenarioHTML } from './components/scenarios.js';
+import { getPopupsHTML } from './components/popups.js';
+import { renderEmails } from './utils/emails.js';
+import { registerService, handleMFA, handlePasskey } from './handlers/scenario1.js';
+import { handleInterruption } from './handlers/scenario2.js';
+import { openEmail, handlePhishingClick, reportEmail, useAI, sendDocument } from './handlers/scenario3.js';
+import { navigate, handleWarning, handleCookies, handleUpdate } from './handlers/scenario4.js';
+import { saveProfile, connectApp, handleAppPerms } from './handlers/scenario5.js';
+import { saveFinalPlan, deleteFile } from './handlers/scenario6.js';
+import { finishSimulation } from './handlers/scenario7.js';
+import { startSession } from './services/api.js';
+
+let currentScenario = 0;
+let sessionId = null;
+const TOTAL_SCENARIOS = 8;
+
+function startScenario(scenarioNumber) {
+    document.getElementById(`scenario-${currentScenario}`).classList.remove('active');
+    document.getElementById(`scenario-${scenarioNumber}`).classList.add('active');
+    currentScenario = scenarioNumber;
+
+    if (scenarioNumber === 3) {
+        renderEmails();
+    }
+
+    updateNavigationButtons();
+}
+
+function updateNavigationButtons() {
+    const prevBtn = document.getElementById('prev-scenario-btn');
+    const nextBtn = document.getElementById('next-scenario-btn');
+    const currentNum = document.getElementById('current-num');
+
+    if (prevBtn && nextBtn) {
+        prevBtn.disabled = currentScenario <= 0;
+        nextBtn.disabled = currentScenario >= TOTAL_SCENARIOS;
+    }
+
+    if (currentNum) {
+        currentNum.textContent = currentScenario;
+    }
+}
+
+function previousScenario() {
+    if (currentScenario > 0) {
+        startScenario(currentScenario - 1);
+    }
+}
+
+function nextScenario() {
+    if (currentScenario < TOTAL_SCENARIOS) {
+        startScenario(currentScenario + 1);
+    }
+}
+
+async function initApp() {
+    console.log('🟢 INICIANDO APP');
+    const app = document.getElementById('app');
+
+    let scenariosHTML = '<div id="simulation-container"><header>LYNX Platform Evaluation Simulation</header><main>';
+
+    for (let i = 0; i <= 8; i++) {
+        scenariosHTML += `<div id="scenario-${i}" class="scenario ${i === 0 ? 'active' : ''}">${getScenarioHTML(i)}</div>`;
+    }
+
+    scenariosHTML += '</main>';
+
+    console.log('🟢 AGREGANDO NAVIGATION CONTROLS');
+    scenariosHTML += `
+        <div id="navigation-controls">
+            <button id="prev-scenario-btn" onclick="window.previousScenario()" disabled>← Anterior</button>
+            <span id="scenario-counter">Escenario <span id="current-num">0</span> de 8</span>
+            <button id="next-scenario-btn" onclick="window.nextScenario()">Siguiente →</button>
+        </div>
+    `;
+
+    scenariosHTML += '</div>';
+    scenariosHTML += getPopupsHTML();
+
+    console.log('🟢 INYECTANDO HTML');
+    app.innerHTML = scenariosHTML;
+
+    console.log('🟢 VERIFICANDO BOTONES EN DOM:', {
+        prevBtn: document.getElementById('prev-scenario-btn'),
+        nextBtn: document.getElementById('next-scenario-btn'),
+        counter: document.getElementById('scenario-counter')
+    });
+
+    updateNavigationButtons();
+}
+
+export function getSessionId() {
+    return sessionId;
+}
+
+window.startScenario = startScenario;
+window.previousScenario = previousScenario;
+window.nextScenario = nextScenario;
+window.registerService = registerService;
+window.handleMFA = handleMFA;
+window.handlePasskey = handlePasskey;
+window.handleInterruption = handleInterruption;
+window.openEmail = openEmail;
+window.handlePhishingClick = handlePhishingClick;
+window.reportEmail = reportEmail;
+window.useAI = useAI;
+window.sendDocument = sendDocument;
+window.navigate = navigate;
+window.handleWarning = handleWarning;
+window.handleCookies = handleCookies;
+window.handleUpdate = handleUpdate;
+window.saveProfile = saveProfile;
+window.connectApp = connectApp;
+window.handleAppPerms = handleAppPerms;
+window.saveFinalPlan = saveFinalPlan;
+window.deleteFile = deleteFile;
+window.finishSimulation = finishSimulation;
+
+initApp();

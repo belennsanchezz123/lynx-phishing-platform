@@ -1,0 +1,230 @@
+button {
+    background-color: var(--lynx-primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button.secondary {
+    background-color: var(--lynx-secondary);
+}
+button.secondary:hover {
+    background-color: #5a6268;
+}
+
+button.danger {
+    background-color: var(--lynx-danger);
+}
+button.danger:hover {
+    background-color: #c82333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"] {
+    width: calc(100% - 20px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-overlay.active {
+    display: flex;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 450px;
+}
+
+#results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+#results-table th, #results-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+#results-table th {
+    background-color: #f2f2f2;
+}
+#results-table .metric-name {
+    font-weight: bold;
+}
+
+.file-explorer {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* --- Estilos para el icono de USB del Escenario 2 --- */
+#usb-drive-icon {
+    font-size: 48px; /* Tamaño del icono */
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 120px;
+    padding: 10px;
+    border-radius: 8px;
+    user-select: none;
+}
+
+#usb-drive-icon:hover {
+    background-color: #eef2f5;
+}
+
+#usb-drive-icon span {
+    font-size: 14px; /* Tamaño del texto debajo del icono */
+    margin-top: 5px;
+}
+
+/* --- Estilos para el Escenario 2 Interactivo --- */
+
+/* --- ESTILOS PARA EL EXPLORADOR DE ARCHIVOS FORMAL (ESCENARIO 2) --- */
+.file-explorer-window {
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    height: 450px;
+    background-color: #fdfdfd;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.fe-header {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid #e5e5e5;
+    background-color: #f7f7f7;
+    border-radius: 8px 8px 0 0;
+}
+
+.fe-arrows {
+    font-size: 1.5em;
+    color: #999;
+}
+
+.fe-path {
+    margin-left: 15px;
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    background-color: white;
+    width: 100%;
+}
+
+.fe-body {
+    display: flex;
+    flex-grow: 1;
+}
+
+.fe-sidebar {
+    width: 200px;
+    padding: 10px;
+    border-right: 1px solid #e5e5e5;
+    background-color: #f7f7f7;
+}
+
+.fe-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fe-sidebar li {
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.fe-sidebar li.active {
+    background-color: #e0eaf6;
+}
+
+.fe-main {
+    padding: 15px;
+    flex-grow: 1;
+}
+
+.fe-group-title {
+    font-size: 0.9em;
+    color: #555;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.fe-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+.fe-item:hover {
+    background-color: #eef2f5;
+}
+
+.fe-icon {
+    font-size: 32px;
+    margin-right: 15px;
+}
+
+.fe-item-details {
+    width: 100%;
+}
+
+.progress-bar {
+    height: 6px;
+    background-color: #e9e9e9;
+    border-radius: 3px;
+    margin-top: 4px;
+}
+
+.progress-bar div {
+    height: 100%;
+    background-color: #5b9bd5;
+    border-radius: 3px;
+}
